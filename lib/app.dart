@@ -18,7 +18,7 @@ const appAngaben = RosenwegApp(
   // neue-app.sh setzt sie aus werkzeug/logo/flutter-apps.txt
   gruppe: RosenwegGruppe.bewohner,
   // Farbe nach freigeschalteter Funktion (rosenweg-basis docs/gruppenfarbe.md): Ausschuss und Verwaltung (Seitenrecht reklamationen) bearbeiten Meldungen ihrer STWEG; Technik/Praesident alles
-  farbGruppen: {RosenwegGruppe.verwaltung, RosenwegGruppe.technik},
+  farbGruppen: {RosenwegGruppe.verwaltung},
   farbRechte: {'reklamationen'},
 );
 

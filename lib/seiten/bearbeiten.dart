@@ -154,7 +154,7 @@ class _BearbeitenSeiteState extends State<BearbeitenSeite> {
           ListenSpalte(
             id: 'status',
             titel: 'Status',
-            zelle: (_, m) => Align(alignment: Alignment.centerLeft, child: StatusSchild(m.status)),
+            zelle: (ctx, m) => Align(alignment: Alignment.centerLeft, child: StatusSchild(m.status.text, farbe: m.status.farbe(Theme.of(ctx).colorScheme))),
             breite: 130,
             sortierbar: true,
           ),

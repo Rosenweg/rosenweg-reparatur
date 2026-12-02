@@ -288,29 +288,6 @@ class _Menue extends StatelessWidget {
   );
 }
 
-/// Status als farbiges Schild.
-class StatusSchild extends StatelessWidget {
-  const StatusSchild(this.status, {super.key});
-  final Status status;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = status.farbe(Theme.of(context).colorScheme);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.1),
-        border: Border.all(color: c.withValues(alpha: 0.5)),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        status.text,
-        style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}
-
 /// Kleines "Neu"-Schild fuer Eintraege mit Neuigkeiten.
 class NeuSchild extends StatelessWidget {
   const NeuSchild({super.key});
@@ -415,7 +392,7 @@ class MeldungKachel extends StatelessWidget {
                       child: Icon(Icons.photo_outlined, size: 18, color: f.onSurfaceVariant, semanticLabel: 'mit Foto'),
                     ),
                   if (neu) const Padding(padding: EdgeInsets.only(right: 6), child: NeuSchild()),
-                  StatusSchild(m.status),
+                  StatusSchild(m.status.text, farbe: m.status.farbe(Theme.of(context).colorScheme)),
                 ],
               ),
               if (ort.isNotEmpty)
