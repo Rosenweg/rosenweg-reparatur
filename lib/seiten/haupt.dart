@@ -64,9 +64,13 @@ class _HauptState extends State<Haupt> {
   String? _ortCode;
   final _abos = <StreamSubscription<Object>>[];
 
+  void Function()? _abmeldenAbmelden;
+
   @override
   void initState() {
     super.initState();
+    // Abmelden (Konto-Menue oder Einstellungen): aufraeumen wie bisher im eigenen Menue
+    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.sitzung.rechte.laden().ignore();
       _rechteLaden();
@@ -184,6 +188,7 @@ class _HauptState extends State<Haupt> {
 
   @override
   void dispose() {
+    _abmeldenAbmelden?.call();
     for (final a in _abos) {
       a.cancel();
     }
@@ -215,7 +220,7 @@ class _HauptState extends State<Haupt> {
               padding: const EdgeInsets.all(10),
               child: FarbLogo(sitzung: s, klein: true),
             ),
-            aktionen: [_Menue(sitzung: s)],
+            sitzung: s,
             ziele: [
               GeruestZiel(
                 titel: 'Melden',
@@ -255,37 +260,6 @@ class _HauptState extends State<Haupt> {
       ),
     );
   }
-}
-
-/// Menue oben rechts: Anmeldung (echter Stand, "Nach Updates suchen"),
-/// Ueber, Abmelden (nicht auf geteilten Telefonen – dort meldet Rosenweg
-/// Geraet ab).
-class _Menue extends StatelessWidget {
-  const _Menue({required this.sitzung});
-  final RosenwegSitzung sitzung;
-
-  @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
-    tooltip: 'Mehr',
-    onSelected: (w) async {
-      switch (w) {
-        case 'anmeldung':
-          await zeigeAnmeldung(context, sitzung);
-        case 'ueber':
-          await zeigeUeber(context, sitzung.app);
-        case 'abmelden':
-          if (await frage(context, 'Abmelden?', 'Danach musst du dich neu anmelden.', ja: 'Abmelden')) {
-            await HintergrundAbfrage.abmelden(sitzung.app);
-            await sitzung.abmelden();
-          }
-      }
-    },
-    itemBuilder: (_) => [
-      PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${sitzung.name ?? 'angemeldet'}')),
-      PopupMenuItem(value: 'ueber', child: Text('Über ${sitzung.app.name}')),
-      if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
-    ],
-  );
 }
 
 /// Kleines "Neu"-Schild fuer Eintraege mit Neuigkeiten.
