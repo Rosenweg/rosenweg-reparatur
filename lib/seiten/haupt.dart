@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
 import '../abfrage.dart';
+import '../app.dart';
 import '../daten.dart';
 import '../reparatur_api.dart';
 import 'bearbeiten.dart';
@@ -70,7 +71,11 @@ class _HauptState extends State<Haupt> {
   void initState() {
     super.initState();
     // Abmelden (Konto-Menue oder Einstellungen): aufraeumen wie bisher im eigenen Menue
-    _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    // (nicht in der Vorfuehrung: die echte Anmeldung beim System bleibt)
+    if (!vorfuehrungLaeuft) {
+      _abmeldenAbmelden = widget.sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(widget.sitzung.app));
+    }
+    neueDaten.addListener(_neueDaten);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.sitzung.rechte.laden().ignore();
       _rechteLaden();
@@ -89,7 +94,7 @@ class _HauptState extends State<Haupt> {
       if (z != null) _ziel(z);
       await widget.hintergrund?.call();
       final sp = await _speicher();
-      if (await sp.lesen('erlaubnis-gefragt') != true) {
+      if (!vorfuehrungLaeuft && await sp.lesen('erlaubnis-gefragt') != true) {
         await sp.schreiben('erlaubnis-gefragt', true);
         await Benachrichtigung.erlaubnisFragen();
       }
@@ -133,7 +138,19 @@ class _HauptState extends State<Haupt> {
     }
   }
 
-  Future<AppSpeicher> _speicher() async => widget.speicher ?? await AppSpeicher.app();
+  /// Vorfuehrung: Neuigkeiten nur im Speicher, die echten der Person bleiben.
+  late final AppSpeicher? _sp = widget.speicher ?? (vorfuehrungLaeuft ? AppSpeicher.imSpeicher() : null);
+
+  Future<AppSpeicher> _speicher() async => _sp ?? await AppSpeicher.app();
+
+  /// Meldung (FCM oder eigene Verbindung) bei offener App: Listen neu laden
+  /// ("Melden" bleibt, dort wird vielleicht gerade geschrieben) und Neues zeigen.
+  int _daten = 0;
+  void _neueDaten() {
+    if (!mounted || vorfuehrungLaeuft) return;
+    setState(() => _daten++);
+    _nachfragen().catchError((Object e) => Protokoll.schreiben('Neu laden', e));
+  }
 
   /// Abfrage beim Oeffnen: was ist neu? Meldet es unten kurz und markiert
   /// die Eintraege in "Meine" bzw. "Bearbeiten".
@@ -171,7 +188,7 @@ class _HauptState extends State<Haupt> {
     if (saetze.isNotEmpty && mounted) zeigeMeldung(context, saetze.join(' '));
     // Am Computer gibt es keine Abfrage des Systems: Benachrichtigungen,
     // solange die App laeuft (Android/iOS macht das der Hintergrund)
-    if (!HintergrundAbfrage.vomSystem) {
+    if (!HintergrundAbfrage.vomSystem && !vorfuehrungLaeuft) {
       await HintergrundAbfrage.einmal(widget.sitzung.app, reparaturAbfrage, sitzung: widget.sitzung);
     }
   }
@@ -188,6 +205,7 @@ class _HauptState extends State<Haupt> {
 
   @override
   void dispose() {
+    neueDaten.removeListener(_neueDaten);
     _abmeldenAbmelden?.call();
     for (final a in _abos) {
       a.cancel();
@@ -238,21 +256,21 @@ class _HauptState extends State<Haupt> {
                 titel: 'Meine',
                 symbol: Icons.receipt_long_outlined,
                 gewaehltSymbol: Icons.receipt_long,
-                seite: (_) => MeineSeite(api: _api, neu: _neuMeine),
+                seite: (_) => MeineSeite(key: ValueKey(_daten), api: _api, neu: _neuMeine),
               ),
               if (mitStweg)
                 GeruestZiel(
                   titel: 'STWEG',
                   symbol: Icons.apartment_outlined,
                   gewaehltSymbol: Icons.apartment,
-                  seite: (_) => StwegSeite(api: _api, rechte: rechte),
+                  seite: (_) => StwegSeite(key: ValueKey(_daten), api: _api, rechte: rechte),
                 ),
               if (bearbeiten)
                 GeruestZiel(
                   titel: 'Bearbeiten',
                   symbol: Icons.build_outlined,
                   gewaehltSymbol: Icons.build,
-                  seite: (_) => BearbeitenSeite(api: _api, schreiben: schreiben, rechte: rechte, neu: _neuBearbeiten),
+                  seite: (_) => BearbeitenSeite(key: ValueKey(_daten), api: _api, schreiben: schreiben, rechte: rechte, neu: _neuBearbeiten),
                 ),
             ],
           );

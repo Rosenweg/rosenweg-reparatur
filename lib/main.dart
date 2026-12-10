@@ -20,11 +20,26 @@ void hintergrund() => HintergrundAbfrage.ausfuehren(appAngaben, reparaturAbfrage
 ///
 /// Die Abfrage im Hintergrund meldet erst [Haupt] beim System an, also nach
 /// der Anmeldung; "Abmelden" meldet sie wieder ab.
+///
+/// push: Meldungen ueber FCM, sonst eigene Verbindung (rosenweg_basis
+/// docs/push.md). Jede Meldung stoesst die Abfrage sofort an; bei offener App
+/// laden "Meine", "STWEG" und "Bearbeiten" neu ([neueDaten]).
+///
+/// vorfuehrung: im Play-Build „Vorführung ansehen“ mit der Attrappe (erfundene
+/// Meldungen, kein Server). RW_ATTRAPPE=1 startet wie bisher gleich mit der
+/// Attrappe (samt Bildern).
 void main() => rosenwegStarten(
   appAngaben,
   (sitzung) => Haupt(
     sitzung: sitzung,
-    hintergrund: attrappe ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
+    // Vorfuehrung: nichts beim System anmelden
+    hintergrund: vorfuehrungLaeuft ? null : () => HintergrundAbfrage.anmelden(appAngaben, hintergrund),
   ),
-  sitzung: attrappe ? attrappeSitzung(appAngaben) : null,
+  sitzung: rosenwegAttrappeSchalter ? attrappeSitzung(appAngaben) : null,
+  push: RosenwegPush(beiNachricht: (_) => neueDaten.value++),
+  vorfuehrung: RosenwegVorfuehrung(
+    transport: Attrappe.new,
+    text: 'Beispiel-Meldungen mit erfundenen Personen',
+    vorbereiten: (sitzung) async => sitzung.dateien = attrappeDateien(),
+  ),
 );
