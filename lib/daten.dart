@@ -3,7 +3,7 @@
 /// (api/server.js, Abschnitt "Reklamationen-API").
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Kategorien wie die Reparatur-PWA und reklamationen.html (Wert → Text).
 class Kategorie {
