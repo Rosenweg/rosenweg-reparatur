@@ -321,13 +321,13 @@ class _Danke extends StatelessWidget {
             const Icon(Icons.check_circle_outline, size: 64, color: RosenwegFarben.gut),
             const SizedBox(height: 16),
             Text(
-              'Danke! Deine Meldung${nummer > 0 ? ' #$nummer' : ''} ist eingegangen.',
+              'Danke! Ihre Meldung${nummer > 0 ? ' #$nummer' : ''} ist eingegangen.',
               style: t.titleLarge,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             const Text(
-              'Du bekommst eine Bestätigung per E-Mail. Wie es weitergeht, siehst du unter „Meine“.',
+              'Sie bekommen eine Bestätigung per E-Mail. Wie es weitergeht, sehen Sie unter „Meine“.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),

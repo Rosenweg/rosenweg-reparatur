@@ -74,7 +74,7 @@ class _StwegSeiteState extends State<StwegSeite> {
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
                   children: [
                     Text(
-                      'Meldungen ${_stweg == null ? 'deiner STWEG' : 'der ${stwegText(_stweg)}'} und übergreifende, mit Stand. '
+                      'Meldungen ${_stweg == null ? 'Ihrer STWEG' : 'der ${stwegText(_stweg)}'} und übergreifende, mit Stand. '
                       'Aus Datenschutzgründen ohne Namen.',
                       style: t.bodySmall,
                     ),

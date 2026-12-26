@@ -167,8 +167,8 @@ class _HauptState extends State<Haupt> {
       ];
       saetze.add(
         ms.length == 1
-            ? 'Deine Meldung #${ms.first.id} ist jetzt „${ms.first.status.text}“.'
-            : '${ms.length} deiner Meldungen haben einen neuen Stand.',
+            ? 'Ihre Meldung #${ms.first.id} ist jetzt „${ms.first.status.text}“.'
+            : '${ms.length} Ihrer Meldungen haben einen neuen Stand.',
       );
     }
     final r = widget.sitzung.rechte.stand ?? await widget.sitzung.rechte.laden();
