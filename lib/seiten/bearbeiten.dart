@@ -253,7 +253,7 @@ class _MeldungBearbeitenState extends State<MeldungBearbeiten> {
         !await frage(
           context,
           'Meldung archivieren?',
-          'Sie verschwindet aus „In Arbeit“ und „Abgeschlossen“. Die meldende Person wird nicht benachrichtigt. Im „Archiv“ holst du sie zurück.',
+          'Sie verschwindet aus „In Arbeit“ und „Abgeschlossen“. Die meldende Person wird nicht benachrichtigt. Im „Archiv“ holen Sie sie zurück.',
           ja: 'Archivieren',
         )) {
       return;

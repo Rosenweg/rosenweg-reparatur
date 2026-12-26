@@ -52,7 +52,7 @@ class _MeineSeiteState extends State<MeineSeite> {
                       const Icon(Icons.inbox_outlined, size: 48),
                       const SizedBox(height: 8),
                       Text(
-                        _archivierte ? 'Keine ausgeblendeten Meldungen.' : 'Du hast noch nichts gemeldet.',
+                        _archivierte ? 'Keine ausgeblendeten Meldungen.' : 'Sie haben noch nichts gemeldet.',
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -89,7 +89,7 @@ class _MeineSeiteState extends State<MeineSeite> {
 }
 
 /// Eine eigene Meldung: Beschreibung, Foto, Verlauf (Erfassung,
-/// Statuswechsel, Nachrichten an dich), ausblenden.
+/// Statuswechsel, Nachrichten an Sie), ausblenden.
 class MeineMeldung extends StatelessWidget {
   const MeineMeldung({super.key, required this.api, required this.m});
   final ReparaturApi api;
@@ -101,7 +101,7 @@ class MeineMeldung extends StatelessWidget {
         !await frage(
           context,
           'Meldung ausblenden?',
-          'Sie verschwindet nur aus deiner Liste; die Technik bearbeitet sie weiter. Unter „Ausgeblendete zeigen“ holst du sie zurück.',
+          'Sie verschwindet nur aus Ihrer Liste; die Technik bearbeitet sie weiter. Unter „Ausgeblendete zeigen“ holen Sie sie zurück.',
           ja: 'Ausblenden',
         )) {
       return;

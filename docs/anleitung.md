@@ -29,7 +29,7 @@ Bestätigung per E-Mail.
 
 **Meine** (alle): die eigenen Meldungen mit Stand (Offen, Weitergeleitet,
 Erledigt, Abgewiesen). Antippen zeigt Foto und Verlauf – Statuswechsel und
-was die Technik dir mitgeteilt hat. „Ausblenden“ räumt nur deine Liste auf;
+was die Technik Ihnen mitgeteilt hat. „Ausblenden“ räumt nur Ihre Liste auf;
 bearbeitet wird die Meldung weiter.
 
 **STWEG** (Bewohner, Eigentümer, Ausschuss und Verwaltung einer STWEG): alle

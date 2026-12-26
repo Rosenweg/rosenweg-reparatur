@@ -8,9 +8,9 @@ import 'reparatur_api.dart';
 /// 15 Minuten im Hintergrund, iOS wann iOS will, am Computer alle 5 Minuten,
 /// solange die App laeuft.
 ///
-///  * Statuswechsel bei den eigenen Meldungen → "Deine Meldung #41 ist
+///  * Statuswechsel bei den eigenen Meldungen → "Ihre Meldung #41 ist
 ///    jetzt erledigt" (antippen = Bereich "Meine")
-///  * Wer bearbeiten darf: Meldungen, die neu **dir** zugewiesen sind
+///  * Wer bearbeiten darf: Meldungen, die neu **Ihnen** zugewiesen sind
 ///    (wie die WhatsApp-Nachricht der API an zugewiesene Technik-Mitglieder)
 ///    → antippen = Bereich "Bearbeiten"
 ///
@@ -50,7 +50,7 @@ Future<void> reparaturAbfrage(HintergrundKontext k) async {
     if (!zuMir.contains('${m.id}')) continue;
     await Benachrichtigung.zeigen(
       id: Benachrichtigung.idFuer('zugewiesen-${m.id}'),
-      titel: 'Dir zugewiesen: Meldung #${m.id}',
+      titel: 'Ihnen zugewiesen: Meldung #${m.id}',
       text: '${m.kat.text}${m.stweg != null ? ' · ${stwegText(m.stweg)}' : ''}: ${m.beschreibung}',
       ziel: 'bearbeiten/${m.id}',
     );

@@ -92,7 +92,7 @@ void main() {
     await sichtbar(t, find.text('Meldung senden'));
     await t.tap(find.text('Meldung senden'));
     await t.pumpAndSettle();
-    expect(find.textContaining('Danke! Deine Meldung #42 ist eingegangen.'), findsOneWidget);
+    expect(find.textContaining('Danke! Ihre Meldung #42 ist eingegangen.'), findsOneWidget);
     final post = a.anfragen.lastWhere((r) => r.methode == 'POST' && r.pfad == '/api/reklamationen');
     final k = post.koerper as Map;
     expect(k['kategorie'], 'licht');
@@ -239,7 +239,7 @@ void main() {
     await Neuigkeiten(sp, 'meine').vergleichen({'41': 'offen', '35': 'erledigt'});
     await Neuigkeiten(sp, 'bearbeiten').vergleichen({'41': 'da'});
     await zeigen(t, speicher: sp);
-    expect(find.textContaining('Deine Meldung #41 ist jetzt „Weitergeleitet“.'), findsOneWidget);
+    expect(find.textContaining('Ihre Meldung #41 ist jetzt „Weitergeleitet“.'), findsOneWidget);
     expect(find.textContaining('2 neue Meldungen zum Bearbeiten.'), findsOneWidget);
     await t.tap(bereich('Meine'));
     await t.pumpAndSettle();
@@ -281,7 +281,7 @@ void main() {
     await s.api.post('/api/reklamationen', {'kategorie': 'licht', 'beschreibung': 'Neu gemeldet'});
     await reparaturAbfrage(k);
     final b = Benachrichtigung.attrappe!;
-    expect(b.map((x) => x.titel), ['Meldung #41: Erledigt', 'Dir zugewiesen: Meldung #38']);
+    expect(b.map((x) => x.titel), ['Meldung #41: Erledigt', 'Ihnen zugewiesen: Meldung #38']);
     expect(b.map((x) => x.ziel), ['meine/41', 'bearbeiten/38']);
     await reparaturAbfrage(k);
     expect(Benachrichtigung.attrappe!.length, 2, reason: 'nichts doppelt');
