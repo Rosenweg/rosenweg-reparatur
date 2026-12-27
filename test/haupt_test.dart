@@ -285,6 +285,10 @@ void main() {
     expect(b.map((x) => x.ziel), ['meine/41', 'bearbeiten/38']);
     await reparaturAbfrage(k);
     expect(Benachrichtigung.attrappe!.length, 2, reason: 'nichts doppelt');
+    // nicht mehr mir zugewiesen: die Zuweisung verschwindet, der Statuswechsel bleibt
+    await s.api.put('/api/reklamationen/38', {'zugewiesen_an': null});
+    await reparaturAbfrage(k);
+    expect(Benachrichtigung.attrappe!.map((x) => x.titel), ['Meldung #41: Erledigt']);
   });
 
   testWidgets('App-Link mit Melde-Ort oeffnet Melden mit Ort', (t) async {
